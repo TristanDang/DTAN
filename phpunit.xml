@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+>
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+    </source>
+    <php>
+        <env name="APP_ENV" value="testing"/>
+        <env name="APP_LOCALE" value="vi"/>
+        <env name="APP_NAME" value="GreenGarden Shop"/>
+        <env name="APP_MAINTENANCE_DRIVER" value="file"/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="CACHE_STORE" value="array"/>
+        <!-- Test chạy trên MySQL thật (CHECK, cột sinh, khóa dòng không giả lập được bằng SQLite).
+             Tạo trước 1 lần: CREATE DATABASE green_life_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+             KHÔNG trỏ vào green_life: RefreshDatabase sẽ xóa sạch dữ liệu. -->
+        <env name="DB_CONNECTION" value="mysql"/>
+        <env name="DB_DATABASE" value="green_life_test"/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="PAYMENT_GATEWAY" value="fake"/>
+        <env name="SHOP_BANK_ACCOUNT_NO" value="0123456789"/>
+        <env name="PULSE_ENABLED" value="false"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="TELESCOPE_ENABLED" value="false"/>
+    </php>
+</phpunit>
